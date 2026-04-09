@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: healthcare-interop-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PASSWORD_SALT
+        generateValue: true
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
